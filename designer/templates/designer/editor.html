@@ -1,0 +1,62 @@
+{% extends 'designer/base.html' %}
+
+{% block title %}AdXpress - Editor{% endblock %}
+
+{% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'designer/css/editor.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="py-8">
+        <h1 class="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-purple-600">AI-Powered Design Editor</h1>
+        <div class="flex flex-wrap">
+            <div class="w-full md:w-1/4 mb-4 md:mb-0 pr-4">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold mb-4">Tools</h3>
+                    <button id="draw-btn" class="w-full mb-2 px-4 py-2 bg-gray-200 rounded">Draw</button>
+                    <button id="text-btn" class="w-full mb-2 px-4 py-2 bg-gray-200 rounded">Add Text</button>
+                    <button id="shape-btn" class="w-full mb-2 px-4 py-2 bg-gray-200 rounded">Add Shape</button>
+                    <button id="ai-generate-btn" class="w-full mb-2 px-4 py-2 bg-gradient-to-r from-teal-500 to-purple-600 text-white rounded">AI Generate (Beta)</button>
+                    <button id="undo-btn" class="w-full mb-2 px-4 py-2 bg-gray-200 rounded">Undo</button>
+                    <button id="redo-btn" class="w-full mb-2 px-4 py-2 bg-gray-200 rounded">Redo</button>
+                    <button id="clear-btn" class="w-full mb-2 px-4 py-2 bg-red-500 text-white rounded">Clear</button>
+                    <button id="save-btn" class="w-full px-4 py-2 bg-green-500 text-white rounded">Save Design</button>
+
+                    <div class="mt-4">
+                        <label>Color: <input type="color" id="color-picker" value="#000000"></label>
+                    </div>
+                    <div class="mt-2">
+                        <label>Line Width: <input type="range" id="line-width" min="1" max="50" value="5"></label>
+                    </div>
+                    <div class="mt-2">
+                        <label>Font Size: <input type="number" id="font-size" min="10" max="100" value="20">px</label>
+                    </div>
+                    <div class="mt-2">
+                        <label>Font Family: 
+                            <select id="font-family">
+                                <option>Arial</option>
+                                <option>Times New Roman</option>
+                                <option>Poppins</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-3/4">
+                <canvas id="design-canvas" class="border border-gray-300 w-full bg-white" width="800" height="600"></canvas>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'designer/js/editor.js' %}"></script>
+    <script>
+        // Load design if provided
+        {% if design %}
+            const initialContent = JSON.parse('{{ design.content|escapejs }}');
+            // Apply to canvas (implement in editor.js)
+        {% endif %}
+    </script>
+{% endblock %}

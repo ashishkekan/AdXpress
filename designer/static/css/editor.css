@@ -1,0 +1,9 @@
+#design-canvas {
+    background-color: white;
+    cursor: crosshair;
+}
+
+button.active {
+    background-color: #38b2ac;
+    color: white;
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AdXpress{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'designer/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'designer/css/main.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans bg-gradient-to-br from-teal-50 to-purple-50">
+    <custom-navbar></custom-navbar>
+    <main class="container mx-auto px-6">
+        {% block content %}{% endblock %}
+    </main>
+    <custom-footer></custom-footer>
+    <script src="{% static 'designer/js/script.js' %}"></script>
+    <script src="{% static 'designer/js/components/navbar.js' %}"></script>
+    <script src="{% static 'designer/js/components/footer.js' %}"></script>
+    <script src="{% static 'designer/js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
